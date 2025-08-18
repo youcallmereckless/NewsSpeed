@@ -53,5 +53,17 @@ public class CommentService {
         );
     }
 
+    // 댓글 전체 조회
+    @Transactional(readOnly = true)
+    public List<CommentReadAllResponseDto> getAllComments(Long postId) {
+        List<Comment> comments = commentRepository.findByPostId(postId);
 
+        return comments.stream().map(comment -> new CommentReadAllResponseDto(
+                comment.getPost().getId(),
+                comment.getUser().getId(),
+                comment.getId(),
+                comment.getCreatedAt(),
+                comment.getModifiedAt()
+        )).collect(Collectors.toList());
+    }
 }

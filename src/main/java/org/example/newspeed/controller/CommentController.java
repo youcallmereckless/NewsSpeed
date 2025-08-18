@@ -26,5 +26,11 @@ public class CommentController {
         return ResponseEntity.ok(commentService.createComment(userId, postId, commentRequestDto));
     }
 
-
+    // 댓글 전체 조회 기능
+    @GetMapping("/posts/{postId}/comments")
+    public ResponseEntity<List<CommentReadAllResponseDto>> getAllComments(
+            @PathVariable Long postId
+    ) {
+        return ResponseEntity.ok(commentService.getAllComments(postId));
+    }
 }
