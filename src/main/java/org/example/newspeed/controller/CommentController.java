@@ -16,5 +16,15 @@ import java.util.List;
 public class CommentController {
     private final CommentService commentService;
 
+    // 댓글 생성 기능
+    @PostMapping("/posts/{postId}/comments")
+    public ResponseEntity<CommentCreateResponseDto> createComment(
+            @SessionAttribute(name = "LOGIN_USER") Long userId,
+            @PathVariable Long postId,
+            @RequestBody CommentCreateRequestDto commentRequestDto
+            ) {
+        return ResponseEntity.ok(commentService.createComment(userId, postId, commentRequestDto));
+    }
+
 
 }

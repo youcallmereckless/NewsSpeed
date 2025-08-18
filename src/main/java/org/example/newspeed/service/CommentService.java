@@ -24,5 +24,34 @@ public class CommentService {
     private final UserRepository userRepository;
     private final PostRepository postRepository;
 
+    // 댓글 생성
+    @Transactional
+    public CommentCreateResponseDto createComment(Long userId, Long postId, CommentCreateRequestDto commentRequestDto) {
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new IllegalArgumentException("해당 사용자가 존재하지 않습니다.")
+        );
+
+        Post post = postRepository.findById(postId).orElseThrow(
+                () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
+        );
+
+        Comment comment = new Comment(
+                commentRequestDto.getContent(),
+                user,
+                post
+        );
+
+        Comment savedComment = commentRepository.save(comment);
+
+        return new CommentCreateResponseDto(
+                post.getId(),
+                user.getId(),
+                savedComment.getId(),
+                savedComment.getContent(),
+                savedComment.getCreatedAt(),
+                savedComment.getModifiedAt()
+        );
+    }
+
 
 }
