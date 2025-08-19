@@ -118,15 +118,7 @@ public class CommentService {
 
     // 댓글 삭제 기능
     @Transactional
-    public void deleteComment(Long userId, Long postId, Long commentId) {
-        userRepository.findById(userId).orElseThrow(
-                () -> new IllegalArgumentException("해당 사용자가 존재하지 않습니다.")
-        );
-
-       postRepository.findById(postId).orElseThrow(
-                () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
-        );
-
+    public void deleteComment(Long userId, Long commentId) {
         Comment comment = commentRepository.findById(commentId).orElseThrow(
                 () -> new IllegalArgumentException("해당 댓글이 존재하지 않습니다.")
         );

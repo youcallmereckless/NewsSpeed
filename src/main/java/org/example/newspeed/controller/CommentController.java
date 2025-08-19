@@ -56,13 +56,12 @@ public class CommentController {
     }
 
     // 댓글 삭제 기능
-    @DeleteMapping("/posts/{postId}/comments/{commentId}")
+    @DeleteMapping("comments/{commentId}")
     public ResponseEntity<Void> deleteComment(
             @SessionAttribute(name = "LOGIN_USER") Long userId,
-            @PathVariable Long postId,
             @PathVariable Long commentId
     ) {
-        commentService.deleteComment(userId, postId, commentId);
+        commentService.deleteComment(userId, commentId);
         return ResponseEntity.ok().build();
     }
 }
