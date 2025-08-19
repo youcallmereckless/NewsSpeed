@@ -96,6 +96,10 @@ public class CommentService {
     // 댓글 수정 기능
     @Transactional
     public CommentUpdateResponseDto updateComment(Long userId, Long postId, Long commentId, CommentUpdateRequestDto commentUpdateRequestDto) {
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new IllegalArgumentException("해당 사용자가 존재하지 않습니다.")
+        );
+
         Post post = postRepository.findById(postId).orElseThrow(
                 () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
         );
@@ -112,10 +116,34 @@ public class CommentService {
 
         return new CommentUpdateResponseDto(
                 post.getId(),
+                user.getId(),
                 comment.getId(),
                 comment.getContent(),
                 comment.getCreatedAt(),
                 comment.getModifiedAt()
         );
+    }
+
+    // 댓글 삭제 기능
+    @Transactional
+    public void deleteComment(Long userId, Long postId, Long commentId) {
+        userRepository.findById(userId).orElseThrow(
+                () -> new IllegalArgumentException("해당 사용자가 존재하지 않습니다.")
+        );
+
+       postRepository.findById(postId).orElseThrow(
+                () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
+        );
+
+        Comment comment = commentRepository.findById(commentId).orElseThrow(
+                () -> new IllegalArgumentException("해당 댓글이 존재하지 않습니다.")
+        );
+
+        if(!comment.getUser().getId().equals(userId)) {
+            throw new IllegalArgumentException("댓글 작성자만 삭제할 수 있습니다.");
+        }
+
+        commentRepository.delete(comment);
+
     }
 }
