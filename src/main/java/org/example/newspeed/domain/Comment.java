@@ -29,4 +29,9 @@ public class Comment {
         this.post = post;
         this.user = user;
     }
+
+    // 수정 메서드
+    public void update(String content) {
+        this.content = content;
+    }
 }

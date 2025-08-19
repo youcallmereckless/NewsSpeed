@@ -7,7 +7,9 @@ import org.example.newspeed.domain.User;
 import org.example.newspeed.dto.reponse.CommentCreateResponseDto;
 import org.example.newspeed.dto.reponse.CommentReadAllResponseDto;
 import org.example.newspeed.dto.reponse.CommentReadSingleResponseDto;
+import org.example.newspeed.dto.reponse.CommentUpdateResponseDto;
 import org.example.newspeed.dto.request.CommentCreateRequestDto;
+import org.example.newspeed.dto.request.CommentUpdateRequestDto;
 import org.example.newspeed.repository.CommentRepository;
 import org.example.newspeed.repository.PostRepository;
 import org.example.newspeed.repository.UserRepository;
@@ -83,6 +85,32 @@ public class CommentService {
         }
 
         return new CommentReadSingleResponseDto(
+                post.getId(),
+                comment.getId(),
+                comment.getContent(),
+                comment.getCreatedAt(),
+                comment.getModifiedAt()
+        );
+    }
+
+    // 댓글 수정 기능
+    @Transactional
+    public CommentUpdateResponseDto updateComment(Long userId, Long postId, Long commentId, CommentUpdateRequestDto commentUpdateRequestDto) {
+        Post post = postRepository.findById(postId).orElseThrow(
+                () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
+        );
+
+        Comment comment = commentRepository.findById(commentId).orElseThrow(
+                () -> new IllegalArgumentException("해당 댓글이 존재하지 않습니다.")
+        );
+
+        if(!comment.getUser().getId().equals(userId)) {
+            throw new IllegalArgumentException("댓글 작성자만 수정할 수 있습니다.");
+        }
+
+        comment.update(commentUpdateRequestDto.getContent());
+
+        return new CommentUpdateResponseDto(
                 post.getId(),
                 comment.getId(),
                 comment.getContent(),
