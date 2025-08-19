@@ -66,4 +66,28 @@ public class CommentService {
                 comment.getModifiedAt()
         )).collect(Collectors.toList());
     }
+
+    // 댓글 단건 조회
+    @Transactional(readOnly = true)
+    public CommentReadSingleResponseDto getComment(Long postId, Long commentId) {
+        Post post = postRepository.findById(postId).orElseThrow(
+                () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
+        );
+
+        Comment comment = commentRepository.findById(commentId).orElseThrow(
+                () -> new IllegalArgumentException("해당 댓글이 존재하지 않습니다.")
+        );
+
+        if(!post.getId().equals(comment.getPost().getId())) {
+            throw new IllegalArgumentException("게시글에 해당 댓글이 존재하지 않습니다.");
+        }
+
+        return new CommentReadSingleResponseDto(
+                post.getId(),
+                comment.getId(),
+                comment.getContent(),
+                comment.getCreatedAt(),
+                comment.getModifiedAt()
+        );
+    }
 }

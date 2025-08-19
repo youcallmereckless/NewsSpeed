@@ -4,7 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.example.newspeed.dto.reponse.CommentCreateResponseDto;
 import org.example.newspeed.dto.reponse.CommentReadAllResponseDto;
 import org.example.newspeed.dto.reponse.CommentReadSingleResponseDto;
+import org.example.newspeed.dto.reponse.CommentUpdateResponseDto;
 import org.example.newspeed.dto.request.CommentCreateRequestDto;
+import org.example.newspeed.dto.request.CommentUpdateRequestDto;
 import org.example.newspeed.service.CommentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,5 +34,14 @@ public class CommentController {
             @PathVariable Long postId
     ) {
         return ResponseEntity.ok(commentService.getAllComments(postId));
+    }
+
+    // 댓글 단건 조회 기능
+    @GetMapping("/posts/{postId}/comments/{commentId}")
+    public ResponseEntity<CommentReadSingleResponseDto> getComment(
+            @PathVariable Long postId,
+            @PathVariable Long commentId
+    ) {
+        return ResponseEntity.ok(commentService.getComment(postId, commentId));
     }
 }
