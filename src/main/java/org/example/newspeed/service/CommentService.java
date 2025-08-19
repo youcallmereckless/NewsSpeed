@@ -95,15 +95,7 @@ public class CommentService {
 
     // 댓글 수정 기능
     @Transactional
-    public CommentUpdateResponseDto updateComment(Long userId, Long postId, Long commentId, CommentUpdateRequestDto commentUpdateRequestDto) {
-        User user = userRepository.findById(userId).orElseThrow(
-                () -> new IllegalArgumentException("해당 사용자가 존재하지 않습니다.")
-        );
-
-        Post post = postRepository.findById(postId).orElseThrow(
-                () -> new IllegalArgumentException("해당 게시물이 존재하지 않습니다.")
-        );
-
+    public CommentUpdateResponseDto updateComment(Long userId, Long commentId, CommentUpdateRequestDto commentUpdateRequestDto) {
         Comment comment = commentRepository.findById(commentId).orElseThrow(
                 () -> new IllegalArgumentException("해당 댓글이 존재하지 않습니다.")
         );
@@ -115,8 +107,8 @@ public class CommentService {
         comment.update(commentUpdateRequestDto.getContent());
 
         return new CommentUpdateResponseDto(
-                post.getId(),
-                user.getId(),
+                comment.getPost().getId(),
+                comment.getUser().getId(),
                 comment.getId(),
                 comment.getContent(),
                 comment.getCreatedAt(),

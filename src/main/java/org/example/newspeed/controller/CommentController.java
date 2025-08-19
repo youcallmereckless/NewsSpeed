@@ -46,14 +46,13 @@ public class CommentController {
     }
 
     // 댓글 수정 기능
-    @PutMapping("/posts/{postId}/comments/{commentId}")
+    @PutMapping("comments/{commentId}")
     public ResponseEntity<CommentUpdateResponseDto> updateComment(
             @SessionAttribute(name = "LOGIN_USER") Long userId,
-            @PathVariable Long postId,
             @PathVariable Long commentId,
             @RequestBody CommentUpdateRequestDto commentUpdateRequestDto
             ) {
-        return ResponseEntity.ok(commentService.updateComment(userId, postId, commentId, commentUpdateRequestDto));
+        return ResponseEntity.ok(commentService.updateComment(userId, commentId, commentUpdateRequestDto));
     }
 
     // 댓글 삭제 기능
